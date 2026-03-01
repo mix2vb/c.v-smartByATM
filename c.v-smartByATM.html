@@ -1,0 +1,820 @@
+<style>
+.post-thumb, .post-labels, .item, .goal, .quick-view-btn, .read-more {
+    display: none !important;
+}
+</style>
+
+      
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيرة الذاتية | سمارت بريميوم ByATM</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --bg-body: #e9ecef;
+            --cv-bg: #ffffff;
+            --primary-gold: #d4af37;
+            --dark-gold: #b5952f;
+            --text-dark: #2c3e50;
+            --text-muted: #6c7a89;
+            --border-silver: #ced4da;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 40px 10px; /* تم إزالة المساحة السفلية الضخمة لأن الشريط لم يعد عائماً */
+            color: var(--text-dark);
+            direction: rtl;
+        }
+
+        * { box-sizing: border-box; outline: none; }
+
+        .cv-paper {
+            background: var(--cv-bg);
+            max-width: 950px;
+            margin: 0 auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-silver);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 1000px;
+            font-size: 16px; 
+            transition: font-size 0.3s ease;
+        }
+
+        .cv-paper::before {
+            content: '';
+            grid-column: 1 / -1;
+            height: 6px;
+            background: linear-gradient(90deg, var(--dark-gold), var(--primary-gold), var(--dark-gold));
+        }
+
+        [contenteditable="true"] {
+            border: 1px dashed transparent;
+            border-radius: 4px;
+            transition: background 0.2s, border-color 0.2s;
+            padding: 2px;
+        }
+        [contenteditable="true"]:focus {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: var(--primary-gold);
+            cursor: text;
+        }
+
+        .sidebar {
+            background: #fdfdfd;
+            border-left: 1px solid var(--border-silver);
+            padding: 2.5em 1.5em;
+        }
+
+        .profile-pic-container {
+            width: 10em;
+            height: 10em;
+            margin: 0 auto 1.2em auto;
+            border-radius: 50%;
+            border: 3px solid var(--primary-gold);
+            padding: 4px;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: filter 0.3s;
+        }
+
+        .profile-pic-container:hover {
+            filter: brightness(0.9);
+        }
+
+        .profile-pic-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            background: var(--primary-gold);
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        .sidebar h1 {
+            font-size: 1.5em; 
+            text-align: center;
+            color: var(--text-dark);
+            margin: 0 0 5px 0;
+            line-height: 1.3;
+        }
+
+        .sidebar h2.job-title {
+            font-size: 1.1em;
+            color: var(--primary-gold);
+            font-weight: 600;
+            margin: 0 0 1.5em 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--border-silver);
+            padding-bottom: 8px;
+            margin-bottom: 0.8em;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; right: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary-gold);
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2em 0;
+        }
+
+        .info-list li {
+            margin-bottom: 1em;
+            font-size: 0.95em;
+        }
+
+        .info-list li strong {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 800;
+        }
+
+        .info-list li span {
+            color: var(--text-muted);
+        }
+
+        .main-content {
+            padding: 2.5em;
+            background: transparent;
+        }
+
+        .content-block {
+            margin-bottom: 2.2em;
+        }
+
+        .content-block h3 {
+            color: var(--dark-gold);
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-block h3::before {
+            content: '✦';
+            color: var(--primary-gold);
+            font-size: 1.2em;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-right: 1.2em;
+            margin-bottom: 1.2em;
+            border-right: 2px solid var(--border-silver);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -7px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            border: 2px solid var(--cv-bg);
+        }
+
+        .timeline-item h4 {
+            margin: 0 0 0.3em 0;
+            color: var(--text-dark);
+            font-size: 1.1em;
+            font-weight: 800;
+        }
+
+        .timeline-item p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        /* شريط الأدوات (أصبح ثابت أسفل الصفحة بدلاً من عائم) */
+        .smart-toolbar {
+            position: relative; /* تم إلغاء fixed */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #ffffff;
+            padding: 15px 25px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-silver);
+            margin: 40px auto 0 auto; /* مسافة بينه وبين السيرة الذاتية */
+            width: fit-content;
+        }
+
+        .tool-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.2s;
+        }
+        .tool-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+        .btn-import { background-color: #ffc107; color: #000; }
+        .btn-export { background-color: #28a745; }
+        .btn-reset  { background-color: #dc3545; }
+        .btn-share  { background-color: #0d6efd; }
+        .btn-print  { background-color: #800000; } 
+        .btn-copy   { background-color: #6c757d; } 
+        .btn-paste  { background-color: #fd7e14; }
+
+        .font-ctrl-group {
+            display: flex;
+            gap: 5px;
+            background: #f1f3f5;
+            padding: 4px 8px;
+            border-radius: 12px;
+            margin: 0 5px;
+        }
+        .btn-font {
+            background-color: #495057;
+            width: 35px;
+            height: 35px;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        .auto-save-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            margin-left: 5px;
+        }
+        .auto-save-container span { font-size: 0.7rem; font-weight: bold; color: #555; }
+        
+        .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 34px; transition: .4s; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: .4s; }
+        input:checked + .slider { background-color: #28a745; }
+        input:checked + .slider:before { transform: translateX(18px); }
+
+        /* =========================================
+           نظام الطباعة الذكي والحصري (العزل التام)
+           ========================================= */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            
+            #cvCoreContainer, #cvCoreContainer * {
+                visibility: visible !important;
+            }
+            
+            #cvCoreContainer {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .smart-toolbar, .camera-overlay, .font-ctrl-group, .auto-save-container { 
+                display: none !important; 
+                visibility: hidden !important;
+            }
+
+            .cv-paper { 
+                box-shadow: none !important; 
+                border: none !important; 
+                max-width: 100% !important; 
+                grid-template-columns: 250px 1fr !important; 
+                margin: 0 !important;
+            }
+
+            * { 
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important; 
+            }
+
+            [contenteditable="true"] { 
+                border: none !important; 
+                padding: 0 !important; 
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cv-paper { grid-template-columns: 1fr; }
+            .sidebar { border-left: none; border-bottom: 1px solid var(--border-silver); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cvCoreContainer">
+        <div class="cv-paper" id="cvContentArea">
+            
+            <aside class="sidebar">
+                <div class="profile-pic-container" onclick="document.getElementById('imageUpload').click()" title="تغيير الصورة الشخصية">
+                    <img id="profileImage" data-save="profile_pic" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ccc'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="صورة الملف الشخصي">
+                    <div class="camera-overlay"><i class="fa-solid fa-camera"></i></div>
+                </div>
+                <input type="file" id="imageUpload" style="display:none" accept="image/*" onchange="previewImage(event)">
+                
+                <h1 data-save="name" contenteditable="true" oninput="saveData()">كرم محمد مصطفى عبد الرحمن</h1>
+                <h2 class="job-title" data-save="title" contenteditable="true" oninput="saveData()">مدرس قرآن كريم وقراءات | إداري أزهري</h2>
+
+                <h3 class="section-title" contenteditable="true">البيانات الأساسية</h3>
+                <ul class="info-list">
+                    <li><strong contenteditable="true">تاريخ الميلاد</strong> <span data-save="dob" contenteditable="true" oninput="saveData()">21 سبتمبر 1978م (47 عاماً)</span></li>
+                    <li><strong contenteditable="true">الحالة الاجتماعية</strong> <span data-save="status" contenteditable="true" oninput="saveData()">متزوج ويعول أطفالاً</span></li>
+                    <li><strong contenteditable="true">محل الإقامة</strong> <span data-save="address" contenteditable="true" oninput="saveData()">الفيوم، جمهورية مصر العربية</span></li>
+                </ul>
+
+                <h3 class="section-title" contenteditable="true">المهارات التقنية</h3>
+                <ul class="info-list">
+                    <li><strong contenteditable="true">برامج الأوفيس</strong> <span data-save="skill1" contenteditable="true" oninput="saveData()">إجادة تامة لبرنامج Microsoft Word</span></li>
+                    <li><strong contenteditable="true">الاتصال عن بُعد</strong> <span data-save="skill2" contenteditable="true" oninput="saveData()">Zoom, Google Meet وتطبيقات الإنترنت</span></li>
+                </ul>
+
+                <h3 class="section-title" contenteditable="true">السمات الشخصية</h3>
+                <ul class="info-list">
+                    <li><strong contenteditable="true">العمل والضغوط</strong> <span data-save="trait1" contenteditable="true" oninput="saveData()">القدرة على العمل تحت ضغط والاتسام بالطموح</span></li>
+                    <li><strong contenteditable="true">الجانب التربوي</strong> <span data-save="trait2" contenteditable="true" oninput="saveData()">خبرة متميزة في التعامل مع الأطفال وتحبيبهم للقرآن</span></li>
+                </ul>
+            </aside>
+
+            <main class="main-content">
+                
+                <div class="content-block">
+                    <h3 contenteditable="true">المؤهلات العلمية والإجازات</h3>
+                    
+                    <div class="timeline-item">
+                        <h4 data-save="edu1_title" contenteditable="true" oninput="saveData()">شهادة تخصص القراءات</h4>
+                        <p data-save="edu1_desc" contenteditable="true" oninput="saveData()">معاهد القراءات بالأزهر الشريف (2020/2021) بتقدير عام جيد جداً بمجموع [484 درجة].</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h4 data-save="edu2_title" contenteditable="true" oninput="saveData()">إجازة في القراءة والإقراء</h4>
+                        <p data-save="edu2_desc" contenteditable="true" oninput="saveData()">إجازة في رواية حفص عن عاصم من طريق الشاطبية بالسند المتصل إلى رسول الله ﷺ.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4 data-save="edu3_title" contenteditable="true" oninput="saveData()">شهادة عالية القراءات</h4>
+                        <p data-save="edu3_desc" contenteditable="true" oninput="saveData()">الأزهر الشريف (2011م).</p>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3 contenteditable="true">الخبرات العملية</h3>
+                    
+                    <div class="timeline-item">
+                        <h4 data-save="exp1_title" contenteditable="true" oninput="saveData()">معلم وإداري بالرواق الأزهري</h4>
+                        <p data-save="exp1_desc" contenteditable="true" oninput="saveData()">خبرة تمتد لأكثر من 20 عاماً في العمل التربوي والتعليمي داخل أروقة الأزهر الشريف بمصر.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4 data-save="exp2_title" contenteditable="true" oninput="saveData()">معلم قرآن كريم (السعودية)</h4>
+                        <p data-save="exp2_desc" contenteditable="true" oninput="saveData()">خبرة 6 سنوات في جمعيات تحفيظ القرآن الكريم بحائل ومحافظة موقق (إتمام المنهج بتقدير ممتاز).</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4 data-save="exp3_title" contenteditable="true" oninput="saveData()">منسق مشروع "أنا الراقي بأخلاقي"</h4>
+                        <p data-save="exp3_desc" contenteditable="true" oninput="saveData()">العمل كمنسق للمشروع بإدارة سنورس التعليمية الأزهرية.</p>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3 contenteditable="true">التكريمات والدورات</h3>
+                    
+                    <div class="timeline-item">
+                        <h4 data-save="cert1_title" contenteditable="true" oninput="saveData()">شهادات شكر وتقدير أزهرية</h4>
+                        <p data-save="cert1_desc" contenteditable="true" oninput="saveData()">حاصل على عدة خطابات شكر من رئاسة قطاع المعاهد الأزهرية للإسهام الفعال والتميز.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4 data-save="cert2_title" contenteditable="true" oninput="saveData()">دورة مهارات تصحيح التلاوة</h4>
+                        <p data-save="cert2_desc" contenteditable="true" oninput="saveData()">حضور دورة تدريبية متقدمة من الجمعية العلمية السعودية للقرآن الكريم (تبيان) بحائل.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4 data-save="cert3_title" contenteditable="true" oninput="saveData()">تزكية علمية وشرعية</h4>
+                        <p data-save="cert3_desc" contenteditable="true" oninput="saveData()">تزكية من فضيلة إمام وخطيب جامع الملك فهد بحائل، تُثني على حسن التلاوة وأهلية الإمامة.</p>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <div class="smart-toolbar hide-on-print">
+        <div class="auto-save-container">
+            <span>حفظ تلقائي</span>
+            <label class="switch">
+                <input type="checkbox" id="autoSaveToggle" onchange="toggleAutoSave(this.checked)">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <button class="tool-btn btn-import" onclick="document.getElementById('fileInput').click()" title="استيراد سيرة (JSON)">
+            <i class="fa-solid fa-file-import"></i>
+        </button>
+        <input type="file" id="fileInput" style="display:none" onchange="importJSON(event)" accept=".json">
+
+        <button class="tool-btn btn-export" onclick="exportJSON()" title="تصدير السيرة (JSON)">
+            <i class="fa-solid fa-file-export"></i>
+        </button>
+
+        <div class="font-ctrl-group">
+            <button class="tool-btn btn-font" onclick="changeFontSize(1)" title="تكبير الكادر">A+</button>
+            <button class="tool-btn btn-font" onclick="changeFontSize(-1)" title="تصغير الكادر (للطباعة)">A-</button>
+        </div>
+
+        <button class="tool-btn btn-copy" onclick="copyCVCode()" title="نسخ كود السيرة (HTML)">
+            <i class="fa-solid fa-copy"></i>
+        </button>
+
+        <button class="tool-btn btn-paste" onclick="pasteCVCode()" title="لصق كود السيرة (HTML)">
+            <i class="fa-solid fa-paste"></i>
+        </button>
+
+        <button class="tool-btn btn-reset" onclick="resetCV()" title="سيرة جديدة (إفراغ)">
+            <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
+        <button class="tool-btn btn-share" onclick="shareCV()" title="مشاركة الرابط">
+            <i class="fa-solid fa-share-nodes"></i>
+        </button>
+
+        <button class="tool-btn btn-print" onclick="window.print()" title="طباعة / حفظ كـ PDF">
+            <i class="fa-solid fa-print"></i>
+        </button>
+    </div>
+
+<script>
+    function previewImage(event) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            const imgElement = document.getElementById('profileImage');
+            imgElement.src = reader.result;
+            saveData(); 
+        }
+        if(event.target.files[0]) {
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+
+    let currentFontSize = 16;
+    
+    function changeFontSize(delta) {
+        currentFontSize += delta;
+        if(currentFontSize < 10) currentFontSize = 10;
+        if(currentFontSize > 24) currentFontSize = 24;
+        document.getElementById('cvContentArea').style.fontSize = currentFontSize + 'px';
+        localStorage.setItem('smart_cv_font_size', currentFontSize);
+    }
+
+    function getCVData() {
+        let data = {};
+        document.querySelectorAll('#cvCoreContainer [data-save]').forEach(el => {
+            if (el.tagName === 'IMG') {
+                data[el.getAttribute('data-save')] = el.src; 
+            } else {
+                data[el.getAttribute('data-save')] = el.innerHTML; 
+            }
+        });
+        return data;
+    }
+
+    function setCVData(data) {
+        document.querySelectorAll('#cvCoreContainer [data-save]').forEach(el => {
+            let key = el.getAttribute('data-save');
+            if(data[key] !== undefined) {
+                if (el.tagName === 'IMG') {
+                    el.src = data[key];
+                } else {
+                    el.innerHTML = data[key];
+                }
+            }
+        });
+    }
+
+    function toggleAutoSave(isChecked) {
+        if (isChecked) {
+            saveData();
+        } else {
+            localStorage.removeItem('smart_cv_draft');
+        }
+    }
+
+    function saveData() {
+        const toggle = document.getElementById('autoSaveToggle');
+        if (toggle && toggle.checked) {
+            const data = getCVData();
+            localStorage.setItem('smart_cv_draft', JSON.stringify(data));
+        }
+    }
+
+    function exportJSON() {
+        const data = getCVData();
+        const userName = document.querySelector('[data-save="name"]').innerText.split(' ')[0] || 'User';
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `CV_${userName}.json`;
+        link.click();
+    }
+
+    function importJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                setCVData(data);
+                Swal.fire('تم الاستيراد!', 'تم تحميل بيانات السيرة الذاتية بنجاح.', 'success');
+                saveData(); 
+            } catch (err) {
+                Swal.fire('خطأ!', 'ملف الاستيراد غير صالح.', 'error');
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = ""; 
+    }
+
+    function copyCVCode() {
+        const cvHTML = document.getElementById('cvCoreContainer').innerHTML;
+        navigator.clipboard.writeText(cvHTML).then(() => {
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'تم نسخ كود السيرة بنجاح!',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        }).catch(err => {
+            Swal.fire('خطأ', 'تعذر نسخ الكود.', 'error');
+        });
+    }
+
+    async function pasteCVCode() {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (text && text.includes('cv-paper')) {
+                document.getElementById('cvCoreContainer').innerHTML = text;
+                
+                const newUploadInput = document.getElementById('imageUpload');
+                if(!newUploadInput) {
+                    const inputHTML = `<input type="file" id="imageUpload" style="display:none" accept="image/*" onchange="previewImage(event)">`;
+                    document.querySelector('.sidebar').insertAdjacentHTML('beforeend', inputHTML);
+                }
+
+                saveData(); 
+
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'تم لصق الكود بنجاح!',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true
+                });
+            } else {
+                Swal.fire('خطأ', 'الكود المنسوخ لا يبدو ككود سيرة ذاتية صالح.', 'error');
+            }
+        } catch (err) {
+            Swal.fire('تنبيه', 'يجب السماح للمتصفح بالوصول إلى الحافظة للصق الكود.', 'warning');
+        }
+    }
+
+    function resetCV() {
+        Swal.fire({
+            title: 'هل أنت متأكد؟',
+            text: "سيتم مسح البيانات المحفوظة والعودة للبيانات الافتراضية.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'نعم، إعادة تعيين',
+            cancelButtonText: 'إلغاء',
+            confirmButtonColor: '#dc3545'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                localStorage.removeItem('smart_cv_draft');
+                location.reload();
+            }
+        });
+    }
+
+    function shareCV() {
+        if (navigator.share) {
+            navigator.share({
+                title: 'السيرة الذاتية',
+                text: 'إليك السيرة الذاتية الخاصة بي:',
+                url: window.location.href
+            }).catch(console.error);
+        } else {
+            Swal.fire('عذراً', 'جهازك لا يدعم المشاركة المباشرة، يمكنك طباعتها كـ PDF.', 'info');
+        }
+    }
+
+    window.onload = function() {
+        const savedFontSize = localStorage.getItem('smart_cv_font_size');
+        if (savedFontSize) {
+            currentFontSize = parseInt(savedFontSize);
+            document.getElementById('cvContentArea').style.fontSize = currentFontSize + 'px';
+        }
+
+        const savedDraft = localStorage.getItem('smart_cv_draft');
+        if (savedDraft) {
+            try {
+                const data = JSON.parse(savedDraft);
+                setCVData(data);
+                document.getElementById('autoSaveToggle').checked = true;
+            } catch (e) {
+                console.error("خطأ في استعادة البيانات المحفوظة");
+            }
+        }
+    };
+</script>
+</body>
+</html>
+      
+      <div style='text-align: center; padding: 20px; font-family: sans-serif; color: #555; line-height: 1.6; border-top: 1.5px dotted #2ecc71; margin-top: 30px;'>
+    
+    <p style='margin: 0; font-size: 14px;'>
+        جميع الحقوق محفوظة &copy; 2026
+    </p>
+
+    <p style='margin: 10px 0; font-size: 16px;'>
+        فكرة وإنشاء وتطوير المنصة 
+        <strong>أحمد طه مهنا</strong> 
+        <a href='https://byatm.shortaccess.com/' style='text-decoration: none; color: #007bff; font-weight: bold;'>
+            ByATM
+        </a>
+		
+    </p>
+	<br>
+	<a href='https://byatm.shortaccess.com/' style='text-decoration: none; color: #007bff; font-weight: bold;'>
+          لا تنسوني من صالح دعائكم
+        </a>
+		</br></div>
+
+
+
+
+
+
+<div style="display: flex; justify-content: center; width: 100%; padding: 40px 0; direction: ltr;">
+
+  <style>
+    .atm-interactive-wrapper {
+      display: inline-flex;
+      align-items: center;
+      background: #121212;
+      border: 1px solid #222;
+      padding: 10px 25px;
+      border-radius: 100px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .atm-interactive-wrapper:hover {
+      background: #000;
+      border-color: #00ff88;
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+    }
+
+    .atm-main-text {
+      color: #fff;
+      font-family: 'Arial Black', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .atm-main-text span {
+      color: #00ff88;
+    }
+
+    /* النقطة أصبحت الآن في المنتصف */
+    .atm-status-light {
+      width: 8px;
+      height: 8px;
+      background: #00ff88;
+      border-radius: 50%;
+      margin: 0 15px; /* مسافة متساوية من الطرفين */
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .atm-status-light::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #00ff88;
+      border-radius: 50%;
+      animation: atm-pulse-ring 1.5s infinite;
+      left: 0;
+    }
+
+    @keyframes atm-pulse-ring {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(3.5); opacity: 0; }
+    }
+
+    .atm-hidden-info {
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      color: #888;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      transition: all 0.5s ease;
+      opacity: 0;
+      text-transform: uppercase;
+    }
+
+    .atm-interactive-wrapper:hover .atm-hidden-info {
+      max-width: 150px;
+      opacity: 1;
+    }
+
+    /* تأثير اللمعان */
+    .atm-interactive-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transition: 0.6s;
+    }
+
+    .atm-interactive-wrapper:hover::before {
+      left: 100%;
+    }
+  </style>
+
+  <div class="atm-interactive-wrapper">
+    <div class="atm-main-text">By<span>ATM</span></div>
+    <div class="atm-status-light"></div>
+    <div class="atm-hidden-info">Verified System</div>
+  </div>
+
+</div>
